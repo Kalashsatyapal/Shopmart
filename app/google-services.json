@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "139178171646",
+    "firebase_url": "https://shopmate-2a24f-default-rtdb.firebaseio.com",
+    "project_id": "shopmate-2a24f",
+    "storage_bucket": "shopmate-2a24f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139178171646:android:a84749d8838f0c430cd9af",
+        "android_client_info": {
+          "package_name": "com.kalash.shopmart"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPMyWVVp3pxtdJEQJf-m3xLmqc7j7wff8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139178171646:android:666cd06e652fea2f0cd9af",
+        "android_client_info": {
+          "package_name": "com.kalash.shopmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPMyWVVp3pxtdJEQJf-m3xLmqc7j7wff8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
