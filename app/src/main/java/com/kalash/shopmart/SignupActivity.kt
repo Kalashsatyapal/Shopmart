@@ -1,8 +1,6 @@
 package com.kalash.shopmart
 
-import android.content.Intent
 import android.os.Bundle
-import android.os.Message
 import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -53,17 +51,15 @@ class SignupActivity : AppCompatActivity() {
     }
     private fun saveProfile(uid:String,name: String,email: String){
         users.child(uid).setValue(UserProfile(name, email))
-            .addOnSuccessListener { openMain(email) }
+            .addOnSuccessListener {
+                auth.signOut()
+                Toast.makeText(this,"Request sent. Login after the owner approves it.",Toast.LENGTH_LONG).show()
+                finish()
+            }
             .addOnFailureListener { error ->
                 auth.currentUser?.delete()
                 showError(error.localizedMessage)
             }
-    }
-    private fun openMain(email:String){
-        val intent= Intent(this, MainActivity::class.java)
-            .putExtra("email",email)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        startActivity(intent)
     }
     private fun showError(message: String?){
         binding.buttonSignup.isEnabled=true

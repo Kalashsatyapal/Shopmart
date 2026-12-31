@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
+import com.google.firebase.database.database
 import com.kalash.shopmart.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {
@@ -20,10 +21,6 @@ class LoginActivity : AppCompatActivity() {
     private val prefs by lazy { getSharedPreferences("shop_prefs",MODE_PRIVATE ) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if(auth.currentUser !=null){
-            openMain()
-            return
-        }
         enableEdgeToEdge()
         binding= ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -35,6 +32,7 @@ class LoginActivity : AppCompatActivity() {
         if(savedInstanceState == null){
             binding.textInputEditTextEmail.setText(prefs.getString("last_email",""))
         }
+        if(auth.currentUser !=null) checkAccess()
         binding.buttonLogin.setOnClickListener { login() }
         binding.textViewForgotPassword.setOnClickListener { resetPassword() }
         binding.textViewLoginLink.setOnClickListener {
@@ -58,12 +56,42 @@ class LoginActivity : AppCompatActivity() {
         auth.signInWithEmailAndPassword(email,password)
             .addOnSuccessListener {
                 prefs.edit { putString("last_email", email) }
-                openMain()
+                checkAccess()
             }
             .addOnFailureListener {
                 binding.buttonLogin.isEnabled=true
                 toast(it.localizedMessage ?: "Login failed")
             }
+    }
+    private fun checkAccess(){
+        val user=auth.currentUser ?: return
+        binding.buttonLogin.isEnabled=false
+        val ref=Firebase.database.getReference("users").child(user.uid)
+        ref.get()
+            .addOnSuccessListener {
+                when{
+                    !it.exists() -> sendRequest()
+                    it.child("active").value==true -> openMain()
+                    else -> stop("Waiting for owner approval")
+                }
+            }
+            .addOnFailureListener {
+                binding.buttonLogin.isEnabled=true
+                toast(it.localizedMessage ?: "Could not check access")
+            }
+    }
+    private fun sendRequest(){
+        val user=auth.currentUser ?: return
+        val email=user.email.orEmpty()
+        Firebase.database.getReference("users").child(user.uid)
+            .setValue(UserProfile(email.substringBefore('@'),email))
+            .addOnSuccessListener { stop("Request sent. Waiting for owner approval") }
+            .addOnFailureListener { stop(it.localizedMessage ?: "Could not send request") }
+    }
+    private fun stop(message:String){
+        auth.signOut()
+        binding.buttonLogin.isEnabled=true
+        toast(message)
     }
     private fun resetPassword(){
         val email = validEmail() ?:return

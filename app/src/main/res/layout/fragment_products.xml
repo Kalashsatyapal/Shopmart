@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ListView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/listProducts"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:padding="16dp"
-    tools:context=".Fragment_products"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:clipToPadding="false">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Title" android:text="Products" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Search products">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/editSearch" android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:id="@+id/textEmpty" android:padding="16dp" android:text="No products found" />
+    <ListView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@+id/listProducts" android:divider="@null" />
+    <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonAdd" android:layout_marginTop="12dp" android:text="Add product" android:visibility="gone" />
+</LinearLayout>

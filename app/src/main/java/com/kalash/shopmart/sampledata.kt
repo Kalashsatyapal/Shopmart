@@ -1,14 +1,9 @@
 package com.kalash.shopmart
+object SampleData {
+    val customers = listOf("Asha", "Ravi", "Meena")
 
-data class Product(val id: String,val name:String,val price:Double) {
-    override fun toString()="$name - ₹$price"
-}
-object SampleData{
-    val products=mutableListOf(
-        Product("p1","Rice 1kg",60.00),
-        Product("p2","Suger 1kg",45.00),
-        Product("p3","Tea 250g",120.00),
-        Product("4", "Soap", 35.0)
+    val products = mutableListOf(
+        Product(id = "1", name = "Sample Item 1", price = 99.0, stock = 10, lowStock = 5),
+        Product(id = "2", name = "Sample Item 2", price = 249.0, stock = 3, lowStock = 5)
     )
-    val customers=listOf("Asha","Ravi","Meena")
 }

@@ -1,15 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".FragmentBilling">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:text="billing"
-        android:textSize="20sp"/>
-
-</FrameLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:clipToPadding="false">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Title" android:text="New bill" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Tap a product to set its quantity" />
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/layoutCustomer" android:layout_marginTop="12dp" android:hint="Customer name">
+        <com.google.android.material.textfield.TextInputEditText android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/editCustomer" android:inputType="textPersonName|textCapWords" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="8dp">
+            <ListView android:id="@+id/listProducts" android:layout_width="match_parent" android:layout_height="match_parent" android:choiceMode="multipleChoice" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonAddToBill" android:layout_marginTop="12dp" android:text="Add to bill" />
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/textBill" android:textColor="@color/text_dark" android:textSize="16sp" />
+            </ScrollView>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonSaveBill" android:layout_marginTop="12dp" android:text="Save bill" android:enabled="false" />
+</LinearLayout>

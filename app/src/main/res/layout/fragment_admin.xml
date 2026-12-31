@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:clipToPadding="false">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Title" android:text="Admin dashboard" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Owner tools" android:id="@+id/textAdminSub" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Today's sales" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textToday" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="This week's sales" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textWeek" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="This month's sales" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textMonth" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Number of products" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textProductCount" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonProducts" android:layout_marginTop="12dp" android:text="Manage products" />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonStaff" android:layout_marginTop="12dp" android:text="Staff" />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonReports" android:layout_marginTop="12dp" android:text="Bill history" />
+    </LinearLayout>
+</ScrollView>

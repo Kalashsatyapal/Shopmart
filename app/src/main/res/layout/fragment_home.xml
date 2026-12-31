@@ -1,20 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".HomeFragment"
-    android:padding="16dp">
-    <TextView
-        android:id="@+id/textViewEmail"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="18sp"/>
-    <Button
-        android:id="@+id/buttonLogout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Logout"/>
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:clipToPadding="false">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Title" android:text="Dashboard" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Signed in" android:id="@+id/textViewEmail" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Your sales today" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textSales" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Muted" android:text="Bills made by you" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Value" android:text="—" android:id="@+id/textMyBills" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonNewBill" android:layout_marginTop="12dp" android:text="New bill" />
+        <Button android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/buttonAdmin" android:layout_marginTop="12dp" android:text="Admin dashboard" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

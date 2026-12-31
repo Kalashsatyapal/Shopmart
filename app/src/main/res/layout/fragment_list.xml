@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:clipToPadding="false">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Shop.Title" android:text="" android:id="@+id/textTitle" />
+<ListView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:id="@android:id/list" android:layout_marginTop="8dp" android:divider="@null" />
+<TextView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" style="@style/Shop.Muted" android:id="@android:id/empty" android:gravity="center" />
+</LinearLayout>

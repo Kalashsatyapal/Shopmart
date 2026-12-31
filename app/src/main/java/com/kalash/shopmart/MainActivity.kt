@@ -11,8 +11,21 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import com.kalash.shopmart.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
+    private val profileRef by lazy {
+        Firebase.database.getReference("users").child(Firebase.auth.currentUser?.uid ?: "none")
+    }
+    private val accessListener = object : ValueEventListener {
+        override fun onDataChange(snapshot: DataSnapshot) {
+            if (snapshot.child("active").value != true) signOut()
+        }
+        override fun onCancelled(error: DatabaseError) {}
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -40,15 +53,19 @@ class MainActivity : AppCompatActivity() {
             true
         }
         if (savedInstanceState == null) show(HomeFragment.newInstance(email))
+        profileRef.addValueEventListener(accessListener)
     }
-
+    override fun onDestroy() {
+        super.onDestroy()
+        profileRef.removeEventListener(accessListener)
+    }
     private fun signOut() {
+        profileRef.removeEventListener(accessListener)
         Firebase.auth.signOut()
         getSharedPreferences("shop_prefs", MODE_PRIVATE).edit { clear() }
         startActivity(Intent(this, LoginActivity::class.java))
         finish()
     }
-
     private fun show(fragment: Fragment) {
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
